@@ -817,7 +817,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     var sec=document.getElementById('servicos'); if(!sec)return; var foi=false;
     function vai(){ if(foi)return; foi=true;
       if(window.WeCareExpo){window.WeCareExpo.start(sec);return;}
-      var sc=document.createElement('script'); sc.src='/js/expo.js?v=2'; sc.async=true;
+      var sc=document.createElement('script'); sc.src='/js/expo.js?v=3'; sc.async=true;
       sc.onload=function(){window.WeCareExpo&&window.WeCareExpo.start(sec);}; document.head.appendChild(sc); }
     if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();vai();}},{rootMargin:'900px 0px'});io.observe(sec);}
     else vai();

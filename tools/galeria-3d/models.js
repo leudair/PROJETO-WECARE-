@@ -12,6 +12,7 @@ export function surface(finish, extra = {}) {
 }
 
 const mesh = (geometry, material) => new T.Mesh(geometry, material);
+const V3 = (x, y, z) => new T.Vector3(x, y, z);
 
 function brushedGrain() {
   const canvas = document.createElement('canvas');
@@ -475,7 +476,131 @@ function financas(material) {
   return group;
 }
 
-const shapes = { chair, light: disc, vessel, table, loop, crescimento, alvo, telas, balao, financas };
+
+// 03 (novo) Sites e apps: notebook aberto em angulo com um site, e um celular em pe com um app.
+function telas2(material) {
+  const group = new T.Group();
+  const site = telaCanvas(1024, 640, (c, w, h) => {
+    c.fillStyle = '#F4F4F6'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#121318'; c.fillRect(0, 0, w, 70);
+    c.fillStyle = '#D4112E'; rr(c, 34, 22, 26, 26, 8); c.fill();
+    c.fillStyle = '#fff'; c.font = '700 26px Sora, sans-serif'; c.fillText('Sua marca', 72, 45);
+    c.fillStyle = 'rgba(255,255,255,.55)'; [560, 660, 760].forEach(x => { rr(c, x, 29, 70, 12, 6); c.fill(); });
+    c.fillStyle = '#D4112E'; rr(c, 860, 18, 130, 36, 18); c.fill();
+    c.fillStyle = '#121318'; c.font = '800 64px Sora, sans-serif'; c.fillText('Seu negócio', 60, 190); c.fillText('online.', 60, 262);
+    c.fillStyle = '#9AA0AC'; [310, 338].forEach(y => { rr(c, 60, y, 380, 14, 7); c.fill(); });
+    c.fillStyle = '#D4112E'; rr(c, 60, 384, 220, 60, 18); c.fill();
+    const g = c.createLinearGradient(560, 120, 960, 450); g.addColorStop(0, '#FF4560'); g.addColorStop(1, '#7E0A1C');
+    c.fillStyle = g; rr(c, 560, 120, 400, 330, 28); c.fill();
+    c.fillStyle = '#fff'; for (let i = 0; i < 3; i++) { rr(c, 60 + i * 312, 490, 280, 110, 18); c.fill(); }
+  });
+  const app = telaCanvas(360, 760, (c, w, h) => {
+    c.fillStyle = '#121318'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#fff'; c.font = '700 32px Sora, sans-serif'; c.fillText('Olá!', 32, 96);
+    c.fillStyle = '#8E92A0'; rr(c, 32, 116, 190, 14, 7); c.fill();
+    const g = c.createLinearGradient(0, 160, 0, 360); g.addColorStop(0, '#FF4560'); g.addColorStop(1, '#A20D24');
+    c.fillStyle = g; rr(c, 32, 160, 296, 200, 26); c.fill();
+    c.fillStyle = '#23252E'; for (let i = 0; i < 4; i++) { rr(c, 32, 392 + i * 86, 296, 70, 18); c.fill(); }
+    c.fillStyle = '#D4112E'; for (let i = 0; i < 4; i++) { c.beginPath(); c.arc(68, 427 + i * 86, 16, 0, 7); c.fill(); }
+    c.fillStyle = '#5A5F6C'; for (let i = 0; i < 4; i++) { rr(c, 100, 420 + i * 86, 150, 13, 6); c.fill(); }
+  });
+  const teclado = telaCanvas(512, 320, (c, w, h) => {
+    c.fillStyle = '#2a2d33'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#16181c';
+    for (let r = 0; r < 5; r++) for (let k = 0; k < 13; k++) { rr(c, 18 + k * 37, 18 + r * 37, 31, 31, 5); c.fill(); }
+    rr(c, 170, 210, 170, 90, 10); c.fillStyle = '#23262b'; c.fill();
+  });
+  const note = new T.Group();
+  const base = panelBox(1.05, 0.04, 0.7, 0.03, surface({ color: 0xb9bec6, roughness: 0.3, metalness: 0.85 }));
+  base.position.y = 0.02; note.add(base);
+  const teclas = mesh(new T.PlaneGeometry(0.96, 0.6), teclado);
+  teclas.rotation.x = -Math.PI / 2; teclas.position.y = 0.041; note.add(teclas);
+  const tampa = new T.Group();
+  const corpo = panelBox(1.05, 0.68, 0.025, 0.03, surface({ color: 0xb9bec6, roughness: 0.3, metalness: 0.85 }));
+  corpo.position.y = 0.34; tampa.add(corpo);
+  const tela = mesh(new T.PlaneGeometry(0.98, 0.61), site);
+  tela.position.set(0, 0.35, 0.0135); tampa.add(tela);
+  tampa.position.set(0, 0.04, -0.34); tampa.rotation.x = -0.22;
+  note.add(tampa);
+  note.rotation.y = 0.55; note.position.set(-0.12, 0, 0.05);
+  group.add(note);
+  const cel = new T.Group();
+  const cc = panelBox(0.36, 0.74, 0.04, 0.06, grafite());
+  cel.add(cc);
+  const ct = mesh(new T.PlaneGeometry(0.32, 0.68), app);
+  ct.position.z = 0.021; cel.add(ct);
+  cel.position.set(0.62, 0.38, 0.12); cel.rotation.y = -0.25;
+  const suporte = panelBox(0.24, 0.04, 0.18, 0.02, material); suporte.position.set(0.62, 0.02, 0.1); group.add(suporte);
+  group.add(cel);
+  return group;
+}
+
+// 04 (novo) Agente de IA no WhatsApp: balao verde com telefone, e balao de resposta.
+function zap() {
+  const group = new T.Group();
+  const verde = surface({ color: 0x25d366, roughness: 0.28, metalness: 0.05, coat: 1 });
+  const forma = new T.Shape();
+  const R = 0.46;
+  forma.absarc(0, 0, R, -2.05, Math.PI * 2 - 2.6, false);
+  forma.lineTo(-0.42, -0.5);
+  forma.closePath();
+  const geo = new T.ExtrudeGeometry(forma, { depth: 0.16, bevelEnabled: true, bevelThickness: 0.05, bevelSize: 0.04, bevelSegments: 8, curveSegments: 64 });
+  geo.translate(0, 0, -0.08);
+  const b = mesh(geo, verde); b.position.y = 1.0; group.add(b);
+  const icone = telaCanvas(512, 512, (c, w, h) => {
+    c.clearRect(0, 0, w, h);
+    c.strokeStyle = '#fff'; c.lineWidth = 34; c.beginPath(); c.arc(256, 256, 200, 0, 7); c.stroke();
+    c.fillStyle = '#fff';
+    c.save(); c.translate(256, 256); c.rotate(-0.75);
+    rr(c, -110, -32, 220, 64, 30); c.fill();
+    rr(c, -120, -70, 70, 110, 26); c.fill(); rr(c, 50, -70, 70, 110, 26); c.fill();
+    c.restore();
+  });
+  icone.transparent = true;
+  const face = mesh(new T.PlaneGeometry(0.62, 0.62), icone);
+  face.position.set(0, 1.0, 0.131); group.add(face);
+  const resposta = telaCanvas(600, 220, (c, w, h) => {
+    c.fillStyle = '#d9fdd3'; rr(c, 0, 0, w, h, 50); c.fill();
+    c.fillStyle = '#1f2c34'; c.font = '700 54px Sora, sans-serif'; c.fillText('IA', 48, 92);
+    c.fillStyle = '#5b6b62'; rr(c, 48, 130, 420, 22, 11); c.fill(); rr(c, 48, 166, 300, 22, 11); c.fill();
+    c.fillStyle = '#53bdeb'; c.font = '700 40px Sora, sans-serif'; c.fillText('✓✓', 470, 196);
+  });
+  resposta.transparent = true;
+  const card = new T.Group();
+  const fundo = panelBox(0.62, 0.24, 0.04, 0.06, surface({ color: 0xd9fdd3, roughness: 0.4, metalness: 0 }));
+  card.add(fundo);
+  const ft = mesh(new T.PlaneGeometry(0.6, 0.22), resposta); ft.position.z = 0.021; card.add(ft);
+  card.position.set(0.38, 0.38, 0.22); card.rotation.y = -0.3;
+  group.add(card);
+  return group;
+}
+
+// Fone com microfone (sala de vendas e atendimento)
+function headset(material) {
+  const group = new T.Group();
+  const g = grafite();
+  const band = mesh(new T.TorusGeometry(0.34, 0.032, 18, 64, Math.PI), g);
+  band.position.y = 0.62; group.add(band);
+  const pad = mesh(new T.TorusGeometry(0.34, 0.05, 14, 40, Math.PI * 0.5), surface({ color: 0x2a2c31, roughness: 0.8, metalness: 0 }));
+  pad.position.y = 0.62; pad.rotation.z = Math.PI * 0.25; group.add(pad);
+  for (const s of [1, -1]) {
+    const cup = mesh(new T.CylinderGeometry(0.15, 0.15, 0.1, 48), g);
+    cup.rotation.z = Math.PI / 2; cup.position.set(s * 0.36, 0.55, 0); group.add(cup);
+    const ring = mesh(new T.TorusGeometry(0.145, 0.016, 12, 48), material);
+    ring.rotation.y = Math.PI / 2; ring.position.set(s * 0.415, 0.55, 0); group.add(ring);
+    const cush = mesh(new T.TorusGeometry(0.11, 0.045, 14, 40), surface({ color: 0x18191c, roughness: 0.85, metalness: 0 }));
+    cush.rotation.y = Math.PI / 2; cush.position.set(s * 0.3, 0.55, 0); group.add(cush);
+    const arm = mesh(new T.BoxGeometry(0.03, 0.14, 0.05), cromo());
+    arm.position.set(s * 0.37, 0.66, 0); group.add(arm);
+  }
+  const path = new T.CatmullRomCurve3([V3(0.42, 0.5, 0.02), V3(0.43, 0.36, 0.16), V3(0.34, 0.24, 0.32), V3(0.16, 0.2, 0.4)]);
+  const boom = mesh(new T.TubeGeometry(path, 40, 0.018, 12, false), g); group.add(boom);
+  const mic = mesh(new T.CapsuleGeometry(0.04, 0.07, 8, 16), material);
+  mic.rotation.z = Math.PI / 2; mic.position.set(0.12, 0.2, 0.41); group.add(mic);
+  return group;
+}
+
+const shapes = { chair, light: disc, vessel, table, loop, crescimento, alvo, telas, telas2, balao, zap, financas, headset };
 
 async function makePanel(asset) {
   const group = new T.Group();
