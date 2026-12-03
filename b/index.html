@@ -310,6 +310,30 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 .marcos b{font-family:var(--titulo);font-size:.98rem;color:var(--tinta);letter-spacing:-.02em;line-height:1.15}
 .marcos span{font-size:.8rem;color:var(--tinta-2);line-height:1.3}
 
+/* servicos: video do passeio pela agencia */
+.passeio{padding:clamp(64px,10vw,120px) 0 clamp(40px,6vw,72px)}
+.passeio-topo{margin-bottom:clamp(24px,4vw,40px)}
+.passeio-palco{position:relative;width:min(1180px,calc(100% - 2*max(20px,env(safe-area-inset-left,0px))),calc((100vh - 150px)*16/9));margin:0 auto;aspect-ratio:16/9;border-radius:clamp(16px,2.4vw,28px);overflow:hidden;background:#141b20;
+  box-shadow:0 30px 70px -28px rgba(20,27,32,.55),0 0 0 1px rgba(20,27,32,.08)}
+.passeio-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.passeio-play{position:absolute;inset:0;margin:auto;width:84px;height:84px;border-radius:50%;border:0;cursor:pointer;background:rgba(212,17,46,.92);box-shadow:0 12px 30px rgba(0,0,0,.35);transition:transform .2s,opacity .25s}
+.passeio-play span{position:absolute;left:34px;top:26px;border-left:24px solid #fff;border-top:16px solid transparent;border-bottom:16px solid transparent}
+.passeio-play:hover{transform:scale(1.06)}
+.passeio:is(.tocando,.acabou) .passeio-play{opacity:0;pointer-events:none}
+.passeio-fim{position:absolute;left:0;right:0;bottom:clamp(14px,4%,36px);display:flex;flex-wrap:wrap;justify-content:center;align-items:center;gap:10px 14px;padding:0 12px;animation:passeio-sobe .5s cubic-bezier(.2,.7,.25,1) both}
+.passeio-fim[hidden]{display:none}
+@keyframes passeio-sobe{from{opacity:0;transform:translateY(16px)}}
+.passeio-zap{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 24px;border-radius:14px;text-decoration:none;color:#fff;font:700 1rem var(--titulo);
+  background:linear-gradient(180deg,#3BE27A -30%,#1FAF55 60%);box-shadow:0 5px 0 #157A3A,0 14px 30px rgba(0,0,0,.35);animation:passeio-pulso 1.8s ease-in-out .6s infinite}
+.passeio-zap:active{transform:translateY(4px);box-shadow:0 1px 0 #157A3A}
+.passeio-zap svg{width:21px;height:21px;fill:currentColor}
+@keyframes passeio-pulso{50%{transform:scale(1.05)}}
+.passeio-denovo{min-height:44px;padding:0 16px;border-radius:999px;border:1px solid rgba(255,255,255,.55);background:rgba(20,27,32,.55);color:#fff;font:600 .85rem var(--titulo);cursor:pointer;-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.passeio-nota{margin-top:10px;text-align:center;font-size:.72rem;color:var(--tinta-3)}
+.passeio :is(a,button):focus-visible{outline:3px solid #fff;outline-offset:3px}
+@media (max-width:560px){.passeio-play{width:68px;height:68px}.passeio-play span{left:27px;top:21px;border-left-width:20px;border-top-width:13px;border-bottom-width:13px}
+  .passeio-zap{min-height:44px;padding:0 16px;font-size:.88rem}.passeio-denovo{min-height:38px;font-size:.78rem}}
+@media (prefers-reduced-motion:reduce){.passeio-zap{animation:none}}
 /* servicos: escritorio 3D da WeCare (three.js, js/expo.js) */
 .agencia{max-width:760px}
 .expo{--in:max(20px,env(safe-area-inset-left,0px));position:relative;height:100svh;min-height:600px;max-height:960px;background:#e4ecef;overflow:hidden;touch-action:pan-y;color:#141b20}
@@ -573,31 +597,23 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 </section>
 
 
-<section class="expo" id="servicos" data-wa="https://wa.me/5547992626235?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20WeCare%20e%20gostaria%20de%20atendimento." aria-label="Serviços da WeCare">
-  <div class="expo-galeria">
-    <div class="expo-mundo"></div>
-    <div class="expo-intro">
-      <p class="rotulo">Serviços</p>
-      <h2>Tudo o que a sua marca precisa para crescer.</h2>
-      <p>Cinco serviços, uma equipe só. Entre e conheça cada um.</p>
-      <button class="btn expo-entrar" type="button" data-action="enter">Entrar na agência <span aria-hidden="true">→</span></button>
-    </div>
-    <div class="expo-legenda" aria-live="polite" hidden></div>
-    <p class="expo-status" role="status"></p>
-    <div class="expo-lista"></div>
-    <div class="expo-doca">
-      <nav class="expo-rota" aria-label="Lista de serviços"></nav>
-      <span class="expo-dica">Arraste para o lado</span>
-      <div class="expo-passos"></div>
+<section class="passeio" id="servicos" aria-label="Por dentro da WeCare">
+  <div class="area passeio-topo">
+    <p class="rotulo">Por dentro da agência</p>
+    <h2 class="titulo">Venha conhecer a WeCare.</h2>
+    <p class="apoio">Da recepção às salas de tráfego pago e de agentes de IA. Uma equipe só, cuidando do seu perfil.</p>
+  </div>
+  <div class="passeio-palco">
+    <video class="passeio-video" muted playsinline preload="none" poster="/images/b/passeio-capa.jpg" aria-label="Passeio em vídeo pela Agência WeCare">
+      <source src="/videos/b/passeio-wecare.mp4" type="video/mp4">
+    </video>
+    <button class="passeio-play" type="button" aria-label="Assistir o passeio"><span></span></button>
+    <div class="passeio-fim" hidden>
+      <a class="passeio-zap" href="https://wa.me/5547992626235?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20WeCare%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener"><svg class="zap" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.1 14.1c-.2.6-1.2 1.2-1.7 1.2-.4 0-1 .1-3.2-.8-2.7-1.1-4.4-3.9-4.5-4.1-.1-.2-1.1-1.4-1.1-2.7 0-1.3.7-1.9 1-2.2.2-.2.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.3.5-.3.3c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1.9 2 1.2 2.3 1.4.3.1.4.1.6-.1l.9-1c.2-.2.3-.2.6-.1l2 .9c.3.1.4.2.5.3.1.2.1.6-.1 1.1Z"/></svg> Falar com a equipe</a>
+      <button class="passeio-denovo" type="button">Ver de novo</button>
     </div>
   </div>
-  <dialog class="expo-janela" aria-label="Detalhes do serviço">
-    <div class="expo-palco"></div>
-    <div class="object-copy">
-      <button class="close" type="button" data-close aria-label="Fechar">&#10005;</button>
-      <div class="expo-info"></div>
-    </div>
-  </dialog>
+  <p class="area passeio-nota">Imagens ilustrativas.</p>
 </section>
 
 <section id="metodo" class="bloco metodo">
@@ -812,18 +828,24 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 
 
-  /* galeria 3D dos servicos: o arquivo (three.js) so carrega quando a secao se aproxima */
+  /* video do passeio: toca sozinho (sem som) quando aparece na tela; no fim mostra o botao do WhatsApp */
   (function(){
-    var sec=document.getElementById('servicos'); if(!sec)return; var foi=false;
-    function vai(){ if(foi)return; foi=true;
-      if(window.WeCareExpo){window.WeCareExpo.start(sec);return;}
-      var sc=document.createElement('script'); sc.src='/js/expo.js?v=3'; sc.async=true;
-      sc.onload=function(){window.WeCareExpo&&window.WeCareExpo.start(sec);}; document.head.appendChild(sc); }
-    if('IntersectionObserver' in window){var io=new IntersectionObserver(function(es){if(es.some(function(e){return e.isIntersecting;})){io.disconnect();vai();}},{rootMargin:'900px 0px'});io.observe(sec);}
-    else vai();
-    /* com a galeria na tela, o botao flutuante sai para nao cobrir as setas */
-    var fl=document.querySelector('.flutua');
-    if(fl&&'IntersectionObserver' in window)new IntersectionObserver(function(es){es.forEach(function(e){fl.classList.toggle('some',e.intersectionRatio>.35);});},{threshold:[0,.35,.6,1]}).observe(sec);
+    var sec=document.getElementById('servicos'); if(!sec)return;
+    var v=sec.querySelector('.passeio-video'), play=sec.querySelector('.passeio-play'), fim=sec.querySelector('.passeio-fim'), denovo=sec.querySelector('.passeio-denovo');
+    var calmo=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    function toca(){ fim.hidden=true; sec.classList.remove('acabou'); v.preload='auto'; var p=v.play(); sec.classList.add('tocando'); if(p&&p.catch)p.catch(function(){sec.classList.remove('tocando');}); }
+    play.addEventListener('click',function(){ if(v.ended)v.currentTime=0; toca(); });
+    v.addEventListener('click',function(){ if(v.paused)toca(); });
+    v.addEventListener('ended',function(){ fim.hidden=false; sec.classList.add('acabou'); });
+    v.addEventListener('pause',function(){ if(!v.ended)sec.classList.remove('tocando'); });
+    denovo.addEventListener('click',function(){ v.currentTime=0; toca(); });
+    if('IntersectionObserver' in window){
+      var io=new IntersectionObserver(function(es){es.forEach(function(e){
+        if(e.isIntersecting&&e.intersectionRatio>.55){ if(!calmo&&v.paused&&!v.ended)toca(); }
+        else if(!e.isIntersecting&&!v.paused){ v.pause(); }
+      });},{threshold:[0,.55,.8]});
+      io.observe(v);
+    }
   })();
 
   /* baralho das etapas */
