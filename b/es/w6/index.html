@@ -828,11 +828,10 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 
 
 
-  /* video do passeio: toca sozinho (sem som) quando aparece na tela; no fim mostra o botao do WhatsApp */
+  /* video do passeio: so toca quando a pessoa aperta o play; pausa se sair da tela; no fim mostra o botao do WhatsApp */
   (function(){
     var sec=document.getElementById('servicos'); if(!sec)return;
     var v=sec.querySelector('.passeio-video'), play=sec.querySelector('.passeio-play'), fim=sec.querySelector('.passeio-fim'), denovo=sec.querySelector('.passeio-denovo');
-    var calmo=window.matchMedia&&window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     function toca(){ fim.hidden=true; sec.classList.remove('acabou'); v.preload='auto'; var p=v.play(); sec.classList.add('tocando'); if(p&&p.catch)p.catch(function(){sec.classList.remove('tocando');}); }
     play.addEventListener('click',function(){ if(v.ended)v.currentTime=0; toca(); });
     v.addEventListener('click',function(){ if(v.paused)toca(); });
@@ -841,9 +840,8 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
     denovo.addEventListener('click',function(){ v.currentTime=0; toca(); });
     if('IntersectionObserver' in window){
       var io=new IntersectionObserver(function(es){es.forEach(function(e){
-        if(e.isIntersecting&&e.intersectionRatio>.55){ if(!calmo&&v.paused&&!v.ended)toca(); }
-        else if(!e.isIntersecting&&!v.paused){ v.pause(); }
-      });},{threshold:[0,.55,.8]});
+        if(!e.isIntersecting&&!v.paused){ v.pause(); }
+      });},{threshold:0});
       io.observe(v);
     }
   })();
