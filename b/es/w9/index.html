@@ -313,6 +313,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 /* servicos: video do passeio pela agencia */
 .passeio{padding:clamp(64px,10vw,120px) 0 clamp(40px,6vw,72px)}
 .passeio-topo{margin-bottom:clamp(24px,4vw,40px)}
+.passeio-selos{list-style:none;display:flex;flex-wrap:wrap;gap:8px 10px;margin:18px 0 0;padding:0}
+.passeio-selos li{display:inline-flex;align-items:center;gap:8px;min-height:36px;padding:0 14px;border-radius:999px;background:#fff;border:1px solid rgba(20,27,32,.1);box-shadow:0 2px 0 rgba(20,27,32,.08);font:600 .85rem var(--titulo);color:var(--tinta,#141b20)}
+.passeio-selos li::before{content:'';width:8px;height:8px;border-radius:50%;background:#D4112E}
 .passeio-palco{position:relative;width:min(1180px,calc(100% - 2*max(20px,env(safe-area-inset-left,0px))),calc((100vh - 150px)*16/9));margin:0 auto;aspect-ratio:16/9;border-radius:clamp(16px,2.4vw,28px);overflow:hidden;background:#141b20;
   box-shadow:0 30px 70px -28px rgba(20,27,32,.55),0 0 0 1px rgba(20,27,32,.08)}
 .passeio-video{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
@@ -600,8 +603,9 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
 <section class="passeio" id="servicos" aria-label="Por dentro de WeCare">
   <div class="area passeio-topo">
     <p class="rotulo">Por dentro de la agencia</p>
-    <h2 class="titulo">Ven a conocer WeCare.</h2>
-    <p class="apoio">De la recepción a las salas de tráfico pago y de agentes de IA. Un solo equipo, cuidando tu perfil.</p>
+    <h2 class="titulo">Ven a conocer la Agencia WeCare.</h2>
+    <p class="apoio">Desde la recepción hasta la sala de tráfico pago y la sala de agentes de IA, todo trabaja por un objetivo: el engagement de tu perfil. Metodología propia, estrategia a medida y números acordes al tamaño de cada perfil.</p>
+    <ul class="passeio-selos"><li>10 años de experiencia</li><li>Metodología propia</li><li>100% enfocada en engagement</li></ul>
   </div>
   <div class="passeio-palco">
     <video class="passeio-video" muted playsinline preload="none" poster="/images/b/passeio-capa.jpg" aria-label="Recorrido en video por la Agencia WeCare">
