@@ -10,35 +10,31 @@
 <link rel="apple-touch-icon" href="/images/logo-wecare.png?v=3">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,600;9..144,700&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@600;700&family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,600&display=swap" rel="stylesheet">
+<script>try{if(localStorage.getItem("wc-tema")==="escuro")document.documentElement.dataset.tema="escuro"}catch(e){}</script>
 <style>
-:root{--preto:#0A0A0B;--grafite:#141416;--linha:rgba(255,255,255,.12);
-  --claro:#E4E4E6;--apagado:#A8A6AA;--branco:#fff;--vermelho:#E8455E;color-scheme:dark}
+/* paginas legais da versao B: mesmo visual do site (claro, grafite, vermelho WeCare) e respeitam a tela escura escolhida */
+:root{--fundo:#EEF0F3;--cartao:#FFFFFF;--linha:#D6DAE1;--tinta:#121318;--tinta-2:#3B3F4A;--tinta-3:#6A6F7C;--vermelho:#D4112E;color-scheme:light}
+html[data-tema="escuro"]{--fundo:#0F1015;--cartao:#1E2028;--linha:#2C2F39;--tinta:#F4F5F7;--tinta-2:#C8CBD3;--tinta-3:#979CA8;--vermelho:#FF3B55;color-scheme:dark}
 *{box-sizing:border-box}
-body{margin:0;background:var(--preto);color:var(--claro);
-  font-family:'Manrope',system-ui,sans-serif;font-weight:300;font-size:16px;line-height:1.75;
-  -webkit-font-smoothing:antialiased}
-.folha{max-width:760px;margin:0 auto;padding:56px 20px 90px}
+body{margin:0;background:var(--fundo);color:var(--tinta-2);font-family:'DM Sans',system-ui,sans-serif;font-size:16px;line-height:1.7;-webkit-font-smoothing:antialiased}
+.folha{max-width:760px;margin:0 auto;padding:40px 20px 90px}
 a{color:var(--vermelho)}
-h1{font-family:'Fraunces',serif;font-weight:700;color:var(--branco);
-  font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.15;margin:0;text-wrap:balance}
-h2{font-family:'Fraunces',serif;font-weight:600;color:var(--branco);
-  font-size:clamp(1.15rem,2.6vw,1.4rem);margin:44px 0 12px;text-wrap:balance}
+strong{color:var(--tinta);font-weight:600}
+h1{font-family:'Sora',system-ui,sans-serif;font-weight:700;color:var(--tinta);font-size:clamp(1.9rem,5vw,2.6rem);line-height:1.12;letter-spacing:-.03em;margin:0;text-wrap:balance}
+h2{font-family:'Sora',system-ui,sans-serif;font-weight:600;color:var(--tinta);font-size:clamp(1.12rem,2.6vw,1.35rem);letter-spacing:-.01em;margin:40px 0 12px;text-wrap:balance}
 p,li{margin:0 0 14px}
-ul{padding-left:22px;margin:0 0 14px}
-.topo-legal{display:flex;align-items:center;justify-content:space-between;gap:16px;
-  padding-bottom:22px;margin-bottom:34px;border-bottom:1px solid var(--linha)}
+ul,ol{padding-left:22px;margin:0 0 14px}
+code{font-size:.9em;background:var(--cartao);border:1px solid var(--linha);border-radius:6px;padding:1px 6px}
+.topo-legal{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-bottom:20px;margin-bottom:32px;border-bottom:1px solid var(--linha)}
 .topo-legal img{height:34px;width:auto;display:block}
-.voltar{font-size:.9rem;text-decoration:none;color:var(--apagado)}
-.voltar:hover{color:var(--branco)}
-.data{font-size:.86rem;color:var(--apagado);margin-top:10px}
-.quadro{border:1px solid var(--linha);border-radius:12px;background:var(--grafite);
-  padding:22px 24px;margin:26px 0}
+.voltar{font-family:'Sora',system-ui,sans-serif;font-size:.85rem;font-weight:600;text-decoration:none;color:var(--tinta);background:var(--cartao);border:1px solid var(--linha);border-radius:10px;padding:8px 14px;box-shadow:0 3px 0 var(--linha)}
+.data{font-size:.86rem;color:var(--tinta-3);margin-top:10px}
+.quadro{border:1px solid var(--linha);border-radius:16px;background:var(--cartao);padding:22px 24px;margin:26px 0;box-shadow:0 5px 0 var(--linha)}
 .quadro p:last-child{margin-bottom:0}
-.rodape-legal{margin-top:56px;padding-top:22px;border-top:1px solid var(--linha);
-  font-size:.86rem;color:var(--apagado)}
-.rodape-legal a{color:var(--apagado)}
-.rodape-legal a:hover{color:var(--branco)}
+.rodape-legal{margin-top:56px;padding-top:22px;border-top:1px solid var(--linha);font-size:.86rem;color:var(--tinta-3)}
+.rodape-legal a{color:var(--tinta-3)}
+.rodape-legal a:hover{color:var(--tinta)}
 </style>
 <script src="/js/consentimento.js"></script>
 </head>
@@ -49,7 +45,7 @@ ul{padding-left:22px;margin:0 0 14px}
   <a class="voltar" href="/">Voltar ao site</a>
 </div>
 <h1>Política de Privacidade</h1>
-<p class="data">Última atualização: 25 de outubro de 2026.</p>
+<p class="data">Última atualização: 4 de dezembro de 2026.</p>
 
 <p>
   Esta política explica, em linguagem simples, quais dados o site da Agência WeCare recolhe,
@@ -122,6 +118,11 @@ ul{padding-left:22px;margin:0 0 14px}
 <p>
   A conversa que você iniciar no WhatsApp é tratada pelo próprio WhatsApp, segundo as regras
   dele, que não estão sob o nosso controle.
+</p>
+<p>
+  O vídeo da metodologia vem do <strong>YouTube</strong>, do Google, e só carrega quando você
+  toca no play. A partir desse toque, o Google trata os dados daquela reprodução segundo as
+  regras dele.
 </p>
 
 <h2>Por quanto tempo guardamos</h2>
