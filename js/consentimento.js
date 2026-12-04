@@ -51,7 +51,7 @@
     caixa.setAttribute('aria-label', T[0]);
     caixa.innerHTML =
       '<p>' + T[1] +
-      '<a href="/cookies.html">' + T[2] + '</a>.</p>' +
+      '<a href="' + ({en: '/en/cookies.html', es: '/es/cookies.html'}[idioma] || '/cookies.html') + '">' + T[2] + '</a>.</p>' +
       '<div class="aviso-cookies-botoes">' +
       '<button type="button" data-cookies="nao">' + T[3] + '</button>' +
       '<button type="button" data-cookies="sim" class="aviso-cookies-sim">' + T[4] + '</button>' +
