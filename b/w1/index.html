@@ -85,7 +85,7 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   background:radial-gradient(closest-side,rgba(18,19,24,.32),rgba(18,19,24,0));filter:blur(4px)}
 .cena{position:absolute;inset:0;transform-style:preserve-3d;transform:rotateX(var(--rx,4deg)) rotateY(var(--ry,-16deg));will-change:transform}
 .retrato{position:absolute;left:50%;top:6%;width:min(64%,330px);aspect-ratio:4/5;transform:translateX(-50%) translateZ(0);transform-style:preserve-3d;border-radius:26px}
-.retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 18%;border-radius:26px;
+.retrato img{width:100%;height:100%;object-fit:cover;object-position:50% 55%;background:#040406;border-radius:26px;
   box-shadow:0 40px 60px -28px rgba(18,19,24,.55)}
 /* espessura da moldura: camadas atras da foto */
 .retrato::before,.retrato::after{content:"";position:absolute;inset:0;border-radius:26px;background:var(--grafite);transform:translateZ(-10px)}
@@ -501,6 +501,19 @@ body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset
   *{animation:none!important;transition:none!important;scroll-behavior:auto!important}
 }
 
+
+/* artes 3D (vidro fume e neon vermelho): sempre sobre placa escura, borda some no fundo */
+.arte3d,.graf-arte{position:relative;background:#040406;border-radius:22px;overflow:hidden}
+.arte3d img,.graf-arte img{display:block;width:100%;height:auto;object-fit:contain;
+  -webkit-mask-image:radial-gradient(ellipse 72% 70% at 50% 52%,#000 62%,transparent 100%);mask-image:radial-gradient(ellipse 72% 70% at 50% 52%,#000 62%,transparent 100%)}
+.grafico{background:linear-gradient(180deg,#0A0B0F 0%,#040406 100%)!important;border-color:#1E2029;box-shadow:0 6px 0 #000,0 30px 50px -30px rgba(0,0,0,.6)}
+.grafico .graf-tit{color:#A9ADB8}
+.graf-arte{max-width:420px;margin:6px auto 10px;background:transparent}
+.grafico .graf-legenda div{background:#15171D;color:#C9CBD3}
+.grafico .graf-legenda .on{background:rgba(212,17,46,.22);color:#fff}
+.num-topo{display:grid;gap:20px;align-items:center}
+.arte-trofeu{max-width:240px;width:100%;margin-inline:auto;box-shadow:0 24px 40px -26px rgba(0,0,0,.55)}
+@media (min-width:900px){.num-topo{grid-template-columns:minmax(0,1fr) 300px}.arte-trofeu{max-width:300px}}
 /* tema escuro, escolhido pela pessoa no botao do topo (fica salvo no aparelho) */
 .tema-btn{width:40px;height:40px;flex:none;display:grid;place-items:center;border-radius:11px;border:0;cursor:pointer;background:var(--fundo-2);color:var(--tinta);box-shadow:inset 0 1px 2px rgba(18,19,24,.12)}
 .tema-btn svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
@@ -549,11 +562,11 @@ html[data-tema="escuro"] .passeio-selos li{background:var(--branco);border-color
     <a class="selo" href="https://wa.me/5547991468649?text=Ol%C3%A1%21%20Vim%20pelo%20site%20da%20Ag%C3%AAncia%20WeCare%20%28W1%29%20e%20gostaria%20de%20atendimento." target="_blank" rel="noopener"><span class="selo-ponto"></span>Seu atendimento: <strong>Atendente Eduarda</strong></a>
   </div>
 
-  <div class="palco" id="palco" aria-label="Leudair Vinter de Farias, CEO da Agência WeCare, com os números dos canais da WeCare">
+  <div class="palco" id="palco" aria-label="Foguete em 3D com os números dos canais da WeCare">
     <div class="palco-chao"></div>
     <div class="cena" id="cena">
       <div class="retrato">
-        <img src="/images/b/leudair-terno-azul.jpg" alt="Leudair Vinter de Farias, CEO da Agência WeCare" fetchpriority="high">
+        <img src="/images/b/3d/01_hero_topo_foguete.webp" alt="" width="900" height="1056" fetchpriority="high">
         <span class="retrato-borda"></span>
       </div>
       <div class="ficha f1 flutua-1"><b>11,5 mi</b>visualizações</div>
@@ -567,8 +580,10 @@ html[data-tema="escuro"] .passeio-selos li{background:var(--branco);border-color
 
 <section class="faixa-numeros bloco">
   <div class="area">
+    <div class="num-topo"><div>
     <p class="rotulo">Os nossos próprios números</p>
     <h2 class="titulo">O método, aplicado primeiro em casa.</h2>
+    </div><figure class="arte3d arte-trofeu"><img src="/images/b/3d/07_autoridade_trofeu.webp" alt="" width="900" height="1056" loading="lazy"></figure></div>
     <div class="blocos">
       <div class="bloco3d"><strong data-conta="10">10</strong><span>anos de experiência</span></div>
       <div class="bloco3d destaque"><strong data-conta="11.5" data-sufixo=" mi" data-sep="," data-casas="1">11,5 mi</strong><span>visualizações</span></div>
@@ -669,13 +684,7 @@ html[data-tema="escuro"] .passeio-selos li{background:var(--branco);border-color
   <div class="rosca-linha">
     <div class="grafico" id="grafico">
       <p class="graf-tit">De onde vieram as interações</p>
-      <div class="graf-cena" aria-hidden="true">
-        <div class="graf-mundo" id="grafMundo">
-          <span class="graf-chao"></span>
-          <div class="col col-cinza" style="--v:31"><i class="cn"></i><i class="cl"></i><i class="ct"></i><i class="cf"><b data-conta="31" data-sufixo="%">31%</b></i></div>
-          <div class="col col-verm" style="--v:69"><i class="cn"></i><i class="cl"></i><i class="ct"></i><i class="cf"><b data-conta="69" data-sufixo="%">69%</b></i></div>
-        </div>
-      </div>
+      <div class="graf-arte"><img src="/images/b/3d/02_grafico_resultados_69_31.webp" alt="" width="900" height="1056" loading="lazy"></div>
       <div class="graf-legenda">
         <div><i></i><span><b>31%</b> já seguiam o perfil</span></div>
         <div class="on"><i></i><span><b>69%</b> ainda não seguiam</span></div>
@@ -899,7 +908,7 @@ html[data-tema="escuro"] .passeio-selos li{background:var(--branco);border-color
 
   /* grafico de colunas 3D: sobe quando aparece e balanca de leve */
   (function(){
-    var g=document.getElementById('grafico'), m=document.getElementById('grafMundo'), viva=false, t0=performance.now();
+    var g=document.getElementById('grafico'), m=document.getElementById('grafMundo'); if(!m)return; var viva=false, t0=performance.now();
     visivel(g,function(v){viva=v; if(v)g.classList.add('vivo');});
     if(calmo)g.classList.add('vivo');
     (function anda(t){ if(viva&&!calmo)m.style.setProperty('--gy',(-24+Math.sin((t-t0)/2400)*9).toFixed(2)+'deg'); requestAnimationFrame(anda); })(t0);
