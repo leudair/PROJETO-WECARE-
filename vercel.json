@@ -50,6 +50,62 @@
       "continue": true
     },
     {
+      "src": "^/W([0-9]+)/?$",
+      "caseSensitive": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "agenciawecare.com.br"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/w$1/"
+      }
+    },
+    {
+      "src": "^/(en|es)/W([0-9]+)/?$",
+      "caseSensitive": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "agenciawecare.com.br"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/$1/w$2/"
+      }
+    },
+    {
+      "src": "^/W([0-9]+)/?$",
+      "caseSensitive": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agenciawecare.com.br"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/w$1/"
+      }
+    },
+    {
+      "src": "^/(en|es)/W([0-9]+)/?$",
+      "caseSensitive": true,
+      "has": [
+        {
+          "type": "host",
+          "value": "www.agenciawecare.com.br"
+        }
+      ],
+      "status": 308,
+      "headers": {
+        "Location": "/$1/w$2/"
+      }
+    },
+    {
       "src": "^/((?:en|es)(?:/w[0-9]+)?|w[0-9]+)$",
       "has": [
         {
